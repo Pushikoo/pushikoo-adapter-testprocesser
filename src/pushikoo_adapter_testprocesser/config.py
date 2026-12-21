@@ -1,14 +1,9 @@
-from pushikoo_interface import ProcesserConfig, ProcesserInstanceConfig
-from pydantic import Field
-
-# ProcesserConfig and ProcesserInstanceConfig inherit from pydantic.BaseModel,
-# so when defining your own ClassConfig / InstanceConfig,
-# you are essentially defining a BaseModel and can fully use all BaseModel features.
+from pydantic import BaseModel, Field
 
 
-class AdapterConfig(ProcesserConfig):
-    field1: float = Field(default=1, description="")
+class AdapterConfig(BaseModel):
+    field1: float = Field(1, description="兼容旧示例的插件级字段，不参与替换")
 
 
-class InstanceConfig(ProcesserInstanceConfig):
-    field1: float = Field(default=1, description="")
+class InstanceConfig(BaseModel):
+    field1: float = Field(1, description="兼容旧示例的实例级字段，不参与替换")
