@@ -1,0 +1,26 @@
+{
+  "instance": {
+    "properties": {
+      "field1": {
+        "default": 1,
+        "description": "兼容旧示例的实例级字段，不参与替换",
+        "title": "Field1",
+        "type": "number"
+      }
+    },
+    "title": "InstanceConfig",
+    "type": "object"
+  },
+  "plugin": {
+    "properties": {
+      "field1": {
+        "default": 1,
+        "description": "兼容旧示例的插件级字段，不参与替换",
+        "title": "Field1",
+        "type": "number"
+      }
+    },
+    "title": "AdapterConfig",
+    "type": "object"
+  }
+}
