@@ -1,6 +1,6 @@
 # pushikoo-adapter-testprocesser
 
-Python 3.12 · [Pushikoo SDK](https://github.com/Pushikoo/pushikoo-sdk-python/tree/v0.1.1) · HTTP 协议 1 · AGPL-3.0-only
+Python 3.12 · [Pushikoo SDK](https://github.com/Pushikoo/pushikoo-sdk-python/tree/v0.3.0) · HTTP 协议 1.0.0 · AGPL-3.0-only
 
 同步 Processer 模板，SDK 在线程池中运行它。只处理正文的**第一个非空白文字节点**：包含 `DONOT` 时返回 `Dropped(reason="DONOT received")`，否则将该节点里的大写 A 全部替换成 B。与旧示例一样不对后续段落做全局替换。
 
@@ -42,4 +42,4 @@ uv run pytest -q
 docker build --pull -t testprocesser:local .
 ```
 
-[测试](test/test_basic.py) 用 SDK 的假宿主调用插件，不依赖线上环境。推送 `rewrite` 后 [GitHub Actions](.github/workflows/image.yml) 先跑测试，再构建镜像、运行独立 P1 一致性检查。通过后发布 `:rewrite` 和 `:sha-<7 位提交哈希>`；固定版本测试建议用后者。正式版标签 `vX.Y.Z` 对应镜像 `:X.Y.Z`。不再发布到 PyPI。
+[测试](test/test_basic.py) 用 SDK 的假宿主调用插件，不依赖线上环境。推送 `rewrite` 后 [GitHub Actions](.github/workflows/image.yml) 先跑测试，再构建镜像、运行独立协议 1.0.0 一致性检查。通过后发布 `:rewrite` 和 `:sha-<7 位提交哈希>`；固定版本测试建议用后者。正式版标签 `vX.Y.Z` 对应镜像 `:X.Y.Z`。不再发布到 PyPI。
