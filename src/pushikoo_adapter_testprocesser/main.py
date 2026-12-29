@@ -2,7 +2,7 @@ from importlib.metadata import version
 
 from pushikoo_sdk import Dropped, Message, Processer, create_app
 from pushikoo_sdk.context import CallContext
-from pushikoo_sdk.markdown import map_text
+from pushikoo_sdk.markdown import parser, serialize
 
 from .config import AdapterConfig, InstanceConfig
 
@@ -28,7 +28,13 @@ class TestProcesser(Processer):
             drop = "DONOT" in text
             return text.replace("A", "B")
 
-        body = map_text(message.body, edit)
+        env: dict = {}
+        tokens = parser().parse(message.body, env)
+        for token in tokens:
+            for child in token.children or ():
+                if child.type == "text":
+                    child.content = edit(child.content)
+        body = serialize(tokens, env)
         if drop:
             return Dropped(reason="DONOT received")
         return message.model_copy(update={"body": body})

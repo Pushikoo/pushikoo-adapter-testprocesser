@@ -1,6 +1,6 @@
 import pytest
 from pushikoo_sdk import Message
-from pushikoo_sdk.markdown import to_html, to_text
+from pushikoo_sdk.markdown import parser, to_text
 from pushikoo_sdk.testing import plugin_client
 
 from pushikoo_adapter_testprocesser import TestProcesser as Plugin
@@ -39,7 +39,7 @@ async def test_replacement_scope():
         msg = result["message"]
         assert msg["source_id"] == msg["title"] == msg["extra"]["key"] == "A"
         assert to_text(msg["body"]) == "*B* B DONOT A A"
-        assert '<a href="https://example.org/A">A</a>' in to_html(msg["body"])
+        assert '<a href="https://example.org/A">A</a>' in parser().render(msg["body"])
 
 
 async def test_leading_image_and_code():
@@ -49,7 +49,7 @@ async def test_leading_image_and_code():
         info = test.host.info(key) | {"width": 1, "height": 1}
         body = f"![DONOT A]({uri}) `DONOT A` [A](https://example.org/A)"
         msg = (await process(test, body, {key: info}))["message"]
-        html = to_html(msg["body"])
+        html = parser().render(msg["body"])
         assert f'src="{uri}" alt="DONOT A"' in html
         assert "<code>DONOT A</code>" in html
         assert '<a href="https://example.org/A">B</a>' in html
